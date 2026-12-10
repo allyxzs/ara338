@@ -1,0 +1,9 @@
+#!/bin/sh
+# Lançador do ARA 338 — Análise Funcional em Kotlin.
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+if command -v java >/dev/null 2>&1; then
+  JAVA=java
+else
+  JAVA="$HOME/jdk-17/bin/java"
+fi
+exec "$JAVA" -Dfile.encoding=UTF-8 -jar "$DIR/build/ara338.jar" "$@"
